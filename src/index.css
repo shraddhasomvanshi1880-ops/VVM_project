@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* One font for every page (landing, login, student, mentor, admin).
+   This is the same system font stack the earlier pages already used (Tailwind's default). */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html, body, #root { font-family: var(--font-sans); }
+
+/* Global appearance switch: available above every route. */
+.vvm-theme-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  border: 1px solid #94a3b8;
+  border-radius: 9999px;
+  padding: 9px 14px;
+  background: #ffffff;
+  color: #172554;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 18%);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* ---------- Dark mode: true black ----------
+   Page = #000, cards = #111, bars = #0a0a0a, borders = #2a2a2a. Only neutral greys + the blue accent.
+   Selectors match whole class names ("bg-white"), not parts of them, so hover:/focus: variants keep working. */
+.vvm-theme-dark { background: #000; color: #e5e5e5; color-scheme: dark; }
+.vvm-theme-dark .vvm-theme-toggle { background: #111; color: #fafafa; border-color: #525252; }
+
+/* layout wrappers and bars */
+.vvm-theme-dark main { background-color: #000 !important; }
+.vvm-theme-dark aside,
+.vvm-theme-dark header { background-color: #0a0a0a !important; }
+.vvm-theme-dark .min-h-screen { background-color: #000 !important; }
+
+/* cards and panels */
+.vvm-theme-dark section,
+.vvm-theme-dark article,
+.vvm-theme-dark [class~="bg-white"],
+.vvm-theme-dark [class~="bg-slate-50"],
+.vvm-theme-dark [class~="bg-gray-50"],
+.vvm-theme-dark [class^="bg-[#F"], .vvm-theme-dark [class*=" bg-[#F"] { background-color: #111 !important; }
+.vvm-theme-dark aside [class~="bg-white"], .vvm-theme-dark header [class~="bg-white"] { background-color: #0a0a0a !important; }
+.vvm-theme-dark .vvm-bell-panel { background-color: #111 !important; }
+
+/* text */
+.vvm-theme-dark [class^="text-[#"], .vvm-theme-dark [class*=" text-[#"],
+.vvm-theme-dark [class*="text-slate-"],
+.vvm-theme-dark [class*="text-gray-"] { color: #e5e5e5 !important; }
+.vvm-theme-dark [class~="text-[#6B7F95]"], .vvm-theme-dark [class~="text-[#8CA0B5]"],
+.vvm-theme-dark [class~="text-[#46627F]"] { color: #a3a3a3 !important; }
+.vvm-theme-dark [class~="text-[#4A90E2]"] { color: #60a5fa !important; }
+
+/* form fields */
+.vvm-theme-dark input,
+.vvm-theme-dark textarea,
+.vvm-theme-dark select { background-color: #000 !important; color: #fafafa !important; border-color: #333 !important; }
+.vvm-theme-dark input::placeholder, .vvm-theme-dark textarea::placeholder { color: #737373 !important; }
+.vvm-theme-dark form[role="search"] { background-color: #000 !important; }
+.vvm-theme-dark form[role="search"] input { border-color: transparent !important; }
+
+/* borders and dividers */
+.vvm-theme-dark [class*="border-"] { border-color: #2a2a2a !important; }
+.vvm-theme-dark [class~="border-[#4A90E2]"] { border-color: #4A90E2 !important; }
+.vvm-theme-dark [class*="divide-"] > * { border-color: #2a2a2a !important; }
+
+/* hover states (light blue tints would be unreadable on black) */
+.vvm-theme-dark [class*="hover:bg-"]:hover { background-color: #1f1f1f !important; }
+.vvm-theme-dark [class*="hover:text-"]:hover { color: #93c5fd !important; }
+
+/* badges / pills */
+.vvm-theme-dark [class~="bg-[#DCEEFF]"],
+.vvm-theme-dark [class~="bg-[#EAF4FF]"],
+.vvm-theme-dark [class~="bg-[#F1F5F9]"],
+.vvm-theme-dark [class~="bg-[#E3EEF9]"],
+.vvm-theme-dark [class~="bg-[#D8E8F7]"] { background-color: #262626 !important; color: #e5e5e5 !important; }
+.vvm-theme-dark [class~="bg-emerald-50"], .vvm-theme-dark [class~="bg-emerald-100"] { background-color: #0d2b22 !important; color: #a7f3d0 !important; }
+.vvm-theme-dark [class~="bg-amber-50"],   .vvm-theme-dark [class~="bg-amber-100"]   { background-color: #2b2108 !important; color: #fde68a !important; }
+.vvm-theme-dark [class~="bg-rose-50"],    .vvm-theme-dark [class~="bg-rose-100"],
+.vvm-theme-dark [class~="bg-red-50"],     .vvm-theme-dark [class~="bg-red-100"]     { background-color: #2c1219 !important; color: #fecdd3 !important; }
+.vvm-theme-dark [class~="bg-blue-50"],    .vvm-theme-dark [class~="bg-blue-100"]    { background-color: #1a1a1a !important; color: #93c5fd !important; }
+
+/* ---------- Landing page ---------- */
+.vvm-theme-dark .landing-page { background: #000 !important; color: #e5e5e5 !important; }
+.vvm-theme-dark .landing-page > header { background: rgb(0 0 0 / 94%) !important; border-color: #2a2a2a !important; }
+.vvm-theme-dark .landing-page > header nav,
+.vvm-theme-dark .landing-page > header button { color: #d4d4d4; }
+.vvm-theme-dark .landing-page > header button:hover { color: #93c5fd; }
+.vvm-theme-dark .landing-page section { background-color: #000 !important; color: #e5e5e5 !important; }
+.vvm-theme-dark .landing-page section:nth-of-type(even) { background-color: #0a0a0a !important; }
+.vvm-theme-dark .landing-page [class~="bg-white"],
+.vvm-theme-dark .landing-page article { background-color: #111 !important; color: #e5e5e5 !important; }
+.vvm-theme-dark .landing-page [class*="border-slate"] { border-color: #2a2a2a !important; }
+.vvm-theme-dark .landing-page p,
+.vvm-theme-dark .landing-page li,
+.vvm-theme-dark .landing-page span { color: inherit; }
+.vvm-theme-dark .landing-page .text-slate-600,
+.vvm-theme-dark .landing-page .text-slate-500 { color: #a3a3a3 !important; }
+.vvm-theme-dark .landing-page .text-indigo-600 { color: #a5b4fc !important; }
+.vvm-theme-dark .landing-page .bg-indigo-600 { background-color: #1a1a1a !important; }
+.vvm-theme-dark .landing-page footer { background-color: #000 !important; border-top: 1px solid #2a2a2a; }
+.vvm-theme-dark .landing-page footer .text-slate-300,
+.vvm-theme-dark .landing-page footer .text-slate-400 { color: #a3a3a3 !important; }
+.vvm-theme-dark .landing-page .aurora-bg { display: none !important; }
+.vvm-theme-dark .landing-page .bg-indigo-600 .bg-white\/10 { background-color: rgb(255 255 255 / 8%) !important; }
+.vvm-theme-dark .landing-page .landing-hero { background: #000 !important; color: #fafafa !important; }
+.vvm-theme-dark .landing-page .landing-hero h1,
+.vvm-theme-dark .landing-page .landing-hero h2,
+.vvm-theme-dark .landing-page .landing-hero h3,
+.vvm-theme-dark .landing-page .landing-hero b { color: #fafafa !important; }
+.vvm-theme-dark .landing-page .landing-hero p { color: #d4d4d4 !important; }
+.vvm-theme-dark .landing-page .landing-hero button { color: #fff; }
+.vvm-theme-dark .landing-page .landing-hero button[class*="border"] { background: #111 !important; border-color: #525252 !important; color: #fafafa !important; }
+
+/* big blue welcome banners become black cards with a blue outline; small buttons keep the blue accent */
+.vvm-theme-dark [class~="bg-[#4A90E2]"][class~="rounded-2xl"] { background-color: #111 !important; border: 1px solid #4A90E2; }
+.vvm-theme-dark aside[class] { background-color: #0a0a0a !important; }
+.vvm-theme-dark [class~="bg-indigo-50"], .vvm-theme-dark [class~="bg-indigo-100"] { background-color: #1a1a1a !important; color: #a5b4fc !important; }
+.vvm-theme-dark .landing-page [class~="from-indigo-100"] { background-image: none !important; background-color: #1a1a1a !important; }
+.vvm-theme-dark .landing-page [class~="from-indigo-100"] span { color: #d4d4d4 !important; }
+
+
+/* About VVM tiles: keep their text readable in both themes (the landing page rules above recolour plain text). */
+.vvm-theme-dark .landing-page .about-tile, .vvm-theme-dark .landing-page .about-tile * { color: #fff !important; }
+.vvm-theme-dark .landing-page .about-tile-ink, .vvm-theme-dark .landing-page .about-tile-ink * { color: #1c1917 !important; }
+
+/* Pastel backgrounds that had no dark version (leaderboard podium and top-3 rows, tags, badges). */
+.vvm-theme-dark [class~="bg-orange-50"], .vvm-theme-dark [class~="bg-orange-100"] { background-color: #2b1708 !important; color: #fed7aa !important; }
+.vvm-theme-dark [class~="bg-amber-50/40"] { background-color: #1a1406 !important; }
+.vvm-theme-dark [class~="bg-green-50"], .vvm-theme-dark [class~="bg-green-100"] { background-color: #0d2b22 !important; color: #a7f3d0 !important; }
+.vvm-theme-dark [class~="bg-indigo-50"], .vvm-theme-dark [class~="bg-indigo-100"] { background-color: #16172e !important; color: #c7d2fe !important; }
+.vvm-theme-dark [class~="bg-slate-100"], .vvm-theme-dark [class~="bg-zinc-50"] { background-color: #1a1a1a !important; color: #e5e5e5 !important; }
+.vvm-theme-dark [class~="border-amber-300"] { border-color: #a16207 !important; }
+.vvm-theme-dark [class~="border-orange-300"] { border-color: #c2410c !important; }
+.vvm-theme-dark [class~="border-slate-300"] { border-color: #6b7280 !important; }
