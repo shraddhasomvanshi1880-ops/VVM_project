@@ -2,6 +2,8 @@
 import { getUsers, roleOf, type Points, type User } from "./store";
 
 export type Metric = "total" | "academics" | "achievements";
+/** Display count is configurable pending teacher confirmation (5 or 10). */
+export const STUDENT_LEADERBOARD_LIMIT = 10;
 export type Row = { sid: string; name: string; school: string; region: string; points: number; total: number; rank: number; pts: Points };
 
 export const CATEGORIES: [keyof Points, string][] = [

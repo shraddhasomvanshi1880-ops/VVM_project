@@ -1,13 +1,14 @@
+import { useStudentT } from "../lib/useStudentT";
 import {
   BadgeCheck,
   Bell,
   ClipboardCheck,
   FileText,
+  ClipboardList,
   GraduationCap,
   HelpCircle,
   LayoutDashboard,
   LogOut,
-  Search,
   BookOpen,
   Settings,
   Trophy,
@@ -15,11 +16,13 @@ import {
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import Avatar from "./Avatar";
+import SearchBox from "./SearchBox";
 import { fullName, getCurrentUser, logout, useStore } from "../lib/store";
 
 const menuItems = [
   { name: "Dashboard", path: "/student", icon: LayoutDashboard },
   { name: "Assignments", path: "/student/assignments", icon: FileText },
+  { name: "Quizzes", path: "/student/quizzes", icon: ClipboardList },
   { name: "Lectures", path: "/student/lectures", icon: BookOpen },
   { name: "My Doubts", path: "/student/doubts", icon: HelpCircle },
   { name: "My Submissions", path: "/student/submissions", icon: FileText },
@@ -28,7 +31,8 @@ const menuItems = [
   { name: "Notifications", path: "/student/notifications", icon: Bell },
 ];
 
-function Sidebar() {
+function Sidebar({ open = false, onClose = () => {} }: { open?: boolean; onClose?: () => void }) {
+  const { t } = useStudentT();
   useStore();
   const user = getCurrentUser();
   const navigate = useNavigate();
@@ -39,20 +43,20 @@ function Sidebar() {
   };
 
   return (
-    <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-[#D8E8F7] bg-[#EAF4FF]">
+    <aside className={`fixed left-0 top-0 z-40 flex h-dvh w-64 max-w-[85vw] flex-col border-r border-[#D8E8F7] bg-[#EAF4FF] transition-transform duration-200 lg:max-w-none lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
       
       {/* Logo */}
       <div className="border-b border-[#D8E8F7] px-6 py-6">
         <div className="flex items-center gap-3">
-          <img src="/logo.jpg" alt="Srijan logo" className="h-11 w-11 shrink-0 rounded-full object-cover shadow-sm" />
+          <img src="/logo.jpg" alt={t("Vidyarthi Vigyan Manthan logo")} className="h-11 w-11 shrink-0 rounded-full object-cover shadow-sm" />
 
           <div>
             <h1 className="text-lg font-bold text-[#23405F]">
-              Srijan
+              {t("Vidyarthi Vigyan Manthan")}
             </h1>
 
             <p className="text-xs font-medium text-[#4A90E2]">
-             Student Portal
+             {t("Student Portal")}
             </p>
           </div>
         </div>
@@ -60,24 +64,17 @@ function Sidebar() {
 
       {/* Search */}
       <div className="px-4 pt-5">
-        <div className="flex items-center gap-2 rounded-xl border border-[#D8E8F7] bg-white px-3 py-2.5">
-          <Search
-            size={17}
-            className="text-[#6B7F95]"
-          />
-
-          <input
-            type="text"
-            placeholder="Search..."
-            className="w-full bg-transparent text-sm text-[#23405F] outline-none placeholder:text-[#8CA0B5]"
-          />
-        </div>
+        <SearchBox
+          onDone={onClose}
+          className="flex items-center gap-2 rounded-xl border border-[#D8E8F7] bg-white px-3 py-2.5"
+          inputClassName="w-full bg-transparent text-sm text-[#23405F] outline-none placeholder:text-[#8CA0B5]"
+        />
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 space-y-1 overflow-y-auto px-4 py-5">
         <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-[#8CA0B5]">
-          Main Menu
+          {t("Main Menu")}
         </p>
 
         {menuItems.map((item) => {
@@ -87,6 +84,8 @@ function Sidebar() {
             <NavLink
               key={item.name}
               to={item.path}
+              end={item.path === "/student"}
+              onClick={onClose}
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
                   isActive
@@ -96,7 +95,7 @@ function Sidebar() {
               }
             >
               <Icon size={19} />
-              <span>{item.name}</span>
+              <span>{t(item.name)}</span>
             </NavLink>
           );
         })}
@@ -104,12 +103,13 @@ function Sidebar() {
         <div className="my-5 border-t border-[#D8E8F7]" />
 
         <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-[#8CA0B5]">
-          More
+          {t("More")}
         </p>
 
         {/* My Profile */}
         <NavLink
           to="/student/profile"
+          onClick={onClose}
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
               isActive
@@ -119,12 +119,13 @@ function Sidebar() {
           }
         >
           <UserCircle size={19} />
-          <span>My Profile</span>
+          <span>{t("My Profile")}</span>
         </NavLink>
 
         {/* Scholarship */}
         <NavLink
           to="/student/scholarship"
+          onClick={onClose}
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
               isActive
@@ -134,10 +135,11 @@ function Sidebar() {
           }
         >
           <GraduationCap size={19} />
-          <span>Scholarship</span>
+          <span>{t("Scholarship")}</span>
         </NavLink>
         <NavLink
   to="/student/acknowledgements"
+  onClick={onClose}
   className={({ isActive }) =>
     `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
       isActive
@@ -147,12 +149,13 @@ function Sidebar() {
   }
 >
   <BadgeCheck size={19} />
-  <span>Acknowledgements</span>
+  <span>{t("Acknowledgements")}</span>
 </NavLink>
 
         {/* Settings */}
         <NavLink
           to="/student/settings"
+          onClick={onClose}
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
               isActive
@@ -162,7 +165,7 @@ function Sidebar() {
           }
         >
           <Settings size={19} />
-          <span>Settings</span>
+          <span>{t("Settings")}</span>
         </NavLink>
       </nav>
 
@@ -180,20 +183,19 @@ function Sidebar() {
             </p>
 
             <p className="text-xs text-[#6B7F95]">
-              Student
+              {t("Student")}
             </p>
           </div>
-
-          {/* Logout */}
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="text-[#8CA0B5] transition hover:text-[#4A90E2]"
-            title="Logout"
-          >
-            <LogOut size={18} />
-          </button>
         </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#D8E8F7] bg-white px-4 py-2.5 text-sm font-semibold text-[#46627F] transition hover:border-red-300 hover:text-red-600"
+        >
+          <LogOut size={17} />
+          {t("Logout")}
+        </button>
       </div>
     </aside>
   );

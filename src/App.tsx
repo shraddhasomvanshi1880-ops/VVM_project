@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -39,6 +39,7 @@ import Results from "./pages/Results/Results";
 
 // Member 2 - Notifications
 import Notifications from "./pages/Notifications/Notifications";
+import { StudentNotificationDetail, AdminNotificationDetail } from "./pages/Notifications/NotificationDetail";
 
 // Member 2 - Scholarship
 import Scholarship from "./pages/Scholarship/Scholarship";
@@ -55,6 +56,8 @@ import AssignmentDetails from "./pages/AssignmentDetails/AssignmentDetails";
 import Resources from "./pages/Admin/Resources/Resources";
 // Member 1 - Lectures
 import Lectures from "./pages/Lectures/Lectures";
+import { LectureViewer, NotesViewer } from "./pages/Lectures/LectureViewer";
+import Quizzes from "./pages/Quizzes/Quizzes";
 import AdminAssignments from "./pages/Admin/Assignments/AdminAssignments";
 
 // Public pages + mentor portal + shared helpers
@@ -66,18 +69,23 @@ import About from "./pages/Public/About";
 import MentorPortal from "./pages/Mentor/MentorPortal";
 import Leaderboard from "./components/Leaderboard";
 import Profile from "./pages/Profile/Profile";
+import Search from "./pages/Search/Search";
 import RequireRole from "./components/RequireRole";
+import ErrorBoundary from "./components/ErrorBoundary";
 import { getCurrentUser, homePathFor, roleOf, useStore } from "./lib/store";
 
 function StudentLayout() {
+  const [menu, setMenu] = useState(false);
+
   return (
     <div className="min-h-screen bg-[#F8FBFF]">
-      <Sidebar />
+      <Sidebar open={menu} onClose={() => setMenu(false)} />
+      {menu && <div className="fixed inset-0 z-[39] bg-black/40 lg:hidden" onClick={() => setMenu(false)} aria-hidden="true" />}
 
-      <div className="ml-64 min-h-screen">
-        <Topbar />
+      <div className="min-h-screen min-w-0 lg:ml-64">
+        <Topbar onMenu={() => setMenu(true)} />
 
-        <main className="p-8">
+        <main className="min-w-0 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>
@@ -149,13 +157,29 @@ function ForgotPage() {
 }
 
 function MentorPage() {
-  return <MentorPortal go={useGo()} />;
+  return <ErrorBoundary><MentorPortal /></ErrorBoundary>;
 }
 
 function App() {
+  const [dark, setDark] = useState(() => localStorage.getItem("vvm-theme") === "dark");
+  useEffect(() => {
+    localStorage.setItem("vvm-theme", dark ? "dark" : "light");
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }, [dark]);
+
   return (
     <BrowserRouter>
-      <Routes>
+      <div className={dark ? "vvm-theme-dark min-h-screen" : "min-h-screen"}>
+        <button
+          type="button"
+          className="vvm-theme-toggle"
+          onClick={() => setDark((value) => !value)}
+          aria-label={`Switch to ${dark ? "light" : "dark"} theme`}
+          title={`Switch to ${dark ? "light" : "dark"} theme`}
+        >
+          {dark ? "☀️ Light" : "🌙 Dark"}
+        </button>
+        <Routes>
         {/* =====================================
             PUBLIC WEBSITE
         ====================================== */}
@@ -185,6 +209,7 @@ function App() {
             {/* Results, notifications, scholarship, acknowledgements, settings */}
             <Route path="results" element={<Results />} />
             <Route path="notifications" element={<Notifications />} />
+            <Route path="notifications/:id" element={<StudentNotificationDetail />} />
             <Route path="scholarship" element={<Scholarship />} />
             <Route path="acknowledgements" element={<Acknowledgements />} />
             <Route path="settings" element={<Settings />} />
@@ -192,8 +217,12 @@ function App() {
             {/* Assignments & lectures */}
             <Route path="assignments" element={<Assignments />} />
             <Route path="assignments/:id" element={<AssignmentDetails />} />
+            <Route path="quizzes" element={<Quizzes />} />
             <Route path="lectures" element={<Lectures />} />
+            <Route path="lectures/watch/:id" element={<LectureViewer />} />
+            <Route path="lectures/notes/:id" element={<NotesViewer />} />
             <Route path="leaderboard" element={<Leaderboard />} />
+            <Route path="search" element={<Search />} />
           </Route>
         </Route>
 
@@ -216,6 +245,7 @@ function App() {
             <Route path="assignments" element={<AdminAssignments />} />
             <Route path="resources" element={<Resources />} />
             <Route path="notifications" element={<AdminNotifications />} />
+            <Route path="notifications/:id" element={<AdminNotificationDetail />} />
             <Route path="scholarships" element={<AdminScholarships />} />
             <Route path="achievements" element={<AdminAchievements />} />
             <Route path="leaderboard" element={<Leaderboard />} />
@@ -226,7 +256,8 @@ function App() {
 
         {/* Unknown address */}
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+        </Routes>
+      </div>
     </BrowserRouter>
   );
 }

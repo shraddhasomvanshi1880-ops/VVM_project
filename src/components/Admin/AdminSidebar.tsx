@@ -77,7 +77,7 @@ const adminMenu = [
   },
 ];
 
-function AdminSidebar() {
+function AdminSidebar({ open = false, onClose = () => {} }: { open?: boolean; onClose?: () => void }) {
   useStore();
   const user = getCurrentUser();
   const navigate = useNavigate();
@@ -88,14 +88,14 @@ function AdminSidebar() {
   };
 
   return (
-    <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-[#D8E8F7] bg-[#EAF4FF]">
+    <aside className={`fixed left-0 top-0 z-40 flex h-dvh w-64 max-w-[85vw] flex-col border-r border-[#D8E8F7] bg-[#EAF4FF] transition-transform duration-200 lg:max-w-none lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
       <div className="border-b border-[#D8E8F7] px-6 py-6">
         <div className="flex items-center gap-3">
-          <img src="/logo.jpg" alt="Srijan logo" className="h-11 w-11 shrink-0 rounded-full object-cover shadow-sm" />
+          <img src="/logo.jpg" alt="Vidyarthi Vigyan Manthan logo" className="h-11 w-11 shrink-0 rounded-full object-cover shadow-sm" />
 
           <div>
             <h1 className="text-lg font-bold text-[#23405F]">
-              Srijan
+              Vidyarthi Vigyan Manthan
             </h1>
 
             <p className="text-xs font-medium text-[#4A90E2]">
@@ -117,6 +117,7 @@ function AdminSidebar() {
             <NavLink
               key={item.name}
               to={item.path}
+              onClick={onClose}
               end={item.path === "/admin"}
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
@@ -144,16 +145,16 @@ function AdminSidebar() {
               Administrator
             </p>
           </div>
-
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="text-[#8CA0B5] transition hover:text-[#4A90E2]"
-            title="Logout"
-          >
-            <LogOut size={18} />
-          </button>
         </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#D8E8F7] bg-white px-4 py-2.5 text-sm font-semibold text-[#46627F] transition hover:border-red-300 hover:text-red-600"
+        >
+          <LogOut size={17} />
+          Logout
+        </button>
       </div>
     </aside>
   );

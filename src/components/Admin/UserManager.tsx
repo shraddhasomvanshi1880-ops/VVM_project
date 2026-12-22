@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { Eye, Mail, Plus, Save, Search, Trash2, UserCheck, UserCircle, Users, X } from "lucide-react";
 import Avatar from "../Avatar";
+import { PRANT_UNITS } from "../../lib/prants";
 import {
-  addUser, deleteUser, findBySid, fullName, getUsers, roleOf, studentsOf, updateUser, useStore,
+  addUser, deleteUser, fullName, getUsers, mentorNames, mentorsOf, roleOf, studentsOf, updateUser, useStore,
   type Status, type User,
 } from "../../lib/store";
+import { progressOf } from "../../lib/classroom";
 
 type Props = { role: "student" | "mentor" };
 
@@ -14,22 +16,22 @@ const label = "mb-1.5 block text-xs font-semibold text-[#6B7F95]";
 
 type Draft = {
   first: string; last: string; email: string; sid: string; status: Status; pw: string;
-  school: string; cls: string; sec: string; mentorSid: string; progress: string;
-  expertise: string; city: string;
+  school: string; cls: string; sec: string; mentorSids: string[];
+  expertise: string; city: string; district: string; region: string;
   phone: string; dob: string; gender: string; address: string; state: string;
   guardian: string; guardianPhone: string; bio: string;
 };
 
 const emptyDraft = (role: Props["role"]): Draft => ({
   first: "", last: "", email: "", sid: role === "student" ? "STU-" : "MEN-", status: "Active", pw: "",
-  school: "", cls: "", sec: "", mentorSid: "", progress: "0", expertise: "", city: "",
+  school: "", cls: "", sec: "", mentorSids: [], expertise: "", city: "", district: "", region: "",
   phone: "", dob: "", gender: "", address: "", state: "", guardian: "", guardianPhone: "", bio: "",
 });
 
 const toDraft = (u: User): Draft => ({
   first: u.first, last: u.last, email: u.email, sid: u.sid, status: u.status ?? "Active", pw: "",
-  school: u.school, cls: u.cls, sec: u.sec, mentorSid: u.mentorSid ?? "", progress: String(u.progress ?? 0),
-  expertise: u.expertise ?? "", city: u.city ?? "",
+  school: u.school, cls: u.cls, sec: u.sec, mentorSids: mentorsOf(u),
+  expertise: u.expertise ?? "", city: u.city ?? "", district: u.district ?? "", region: u.region ?? "",
   phone: u.phone ?? "", dob: u.dob ?? "", gender: u.gender ?? "", address: u.address ?? "", state: u.state ?? "",
   guardian: u.guardian ?? "", guardianPhone: u.guardianPhone ?? "", bio: u.bio ?? "",
 });
@@ -41,6 +43,9 @@ export default function UserManager({ role }: Props) {
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"All" | Status>("All");
+  const [prantFilter, setPrantFilter] = useState("All");
+  const [districtFilter, setDistrictFilter] = useState("All");
+  const [cityFilter, setCityFilter] = useState("All");
   const [modal, setModal] = useState<{ mode: "add" } | { mode: "edit"; email: string } | null>(null);
   const [draft, setDraft] = useState<Draft>(emptyDraft(role));
   const [error, setError] = useState("");
@@ -52,9 +57,12 @@ export default function UserManager({ role }: Props) {
   const q = search.trim().toLowerCase();
   const list = all.filter((u) => {
     const hay = `${fullName(u)} ${u.sid} ${u.email} ${u.expertise ?? ""} ${u.school}`.toLowerCase();
-    return hay.includes(q) && (statusFilter === "All" || (u.status ?? "Active") === statusFilter);
+    return hay.includes(q) && (statusFilter === "All" || (u.status ?? "Active") === statusFilter) && (prantFilter === "All" || (u.region ?? "") === prantFilter) && (districtFilter === "All" || (u.district ?? "") === districtFilter) && (cityFilter === "All" || (u.city ?? "") === cityFilter);
   });
 
+  const prants = [...new Set(all.map((u) => u.region).filter(Boolean))].sort();
+  const districts = [...new Set(all.filter((u) => prantFilter === "All" || u.region === prantFilter).map((u) => u.district).filter(Boolean))].sort();
+  const cities = [...new Set(all.filter((u) => (prantFilter === "All" || u.region === prantFilter) && (districtFilter === "All" || u.district === districtFilter)).map((u) => u.city).filter(Boolean))].sort();
   const active = all.filter((u) => (u.status ?? "Active") === "Active").length;
   const editing = modal?.mode === "edit" ? all.find((u) => u.email === modal.email) ?? null : null;
 
@@ -68,8 +76,9 @@ export default function UserManager({ role }: Props) {
     setModal(m);
   };
   const close = () => { setModal(null); setError(""); };
-  const set = (k: keyof Draft) => (v: string) => setDraft((d) => ({ ...d, [k]: v }));
-  const field = (k: keyof Draft, text: string, type = "text", placeholder = "") => (
+  const set = (k: Exclude<keyof Draft, "mentorSids">) => (v: string) => setDraft((d) => ({ ...d, [k]: v }));
+  const toggleMentor = (sid: string) => setDraft((d) => ({ ...d, mentorSids: d.mentorSids.includes(sid) ? d.mentorSids.filter((m) => m !== sid) : [...d.mentorSids, sid] }));
+  const field = (k: Exclude<keyof Draft, "mentorSids">, text: string, type = "text", placeholder = "") => (
     <div>
       <label className={label}>{text}</label>
       <input type={type} value={draft[k]} placeholder={placeholder} onChange={(e) => set(k)(e.target.value)} className={input} />
@@ -77,19 +86,22 @@ export default function UserManager({ role }: Props) {
   );
 
   const save = () => {
-    const progress = Math.min(100, Math.max(0, Number(draft.progress) || 0));
     const common = {
       first: draft.first.trim(), last: draft.last.trim(), email: draft.email.trim(), sid: draft.sid.trim(),
       status: draft.status, phone: draft.phone.trim(), dob: draft.dob, gender: draft.gender,
-      address: draft.address.trim(), city: draft.city.trim(), state: draft.state.trim(),
+      address: draft.address.trim(), city: draft.city.trim(), district: draft.district.trim(), state: draft.state.trim(), region: draft.region.trim(),
     };
     const specific = isStudent
       ? {
           school: draft.school.trim() || "—", cls: draft.cls.trim() || "—", sec: draft.sec.trim() || "—",
-          mentorSid: draft.mentorSid || undefined, progress,
+          mentorSid: undefined, mentorSids: draft.mentorSids,
           guardian: draft.guardian.trim(), guardianPhone: draft.guardianPhone.trim(), bio: draft.bio.trim(),
         }
       : { expertise: draft.expertise.trim() };
+
+    if (isStudent && (!draft.region.trim() || !draft.district.trim() || !draft.city.trim())) {
+      return setError("Enter the student's Prant, district and city.");
+    }
 
     if (modal?.mode === "add") {
       if (draft.pw.length < 8) return setError("Set a starting password of at least 8 characters.");
@@ -160,6 +172,17 @@ export default function UserManager({ role }: Props) {
             </button>
           ))}
         </div>
+        {isStudent && <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3">
+          <select value={prantFilter} onChange={(e) => { setPrantFilter(e.target.value); setDistrictFilter("All"); setCityFilter("All"); }} className={input}>
+            <option value="All">All Prants</option>{prants.map((v) => <option key={v} value={v}>{v}</option>)}
+          </select>
+          <select value={districtFilter} onChange={(e) => { setDistrictFilter(e.target.value); setCityFilter("All"); }} className={input}>
+            <option value="All">All Districts</option>{districts.map((v) => <option key={v} value={v}>{v}</option>)}
+          </select>
+          <select value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} className={input}>
+            <option value="All">All Cities</option>{cities.map((v) => <option key={v} value={v}>{v}</option>)}
+          </select>
+        </div>}
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-[#D8E8F7] bg-white shadow-sm">
@@ -178,7 +201,8 @@ export default function UserManager({ role }: Props) {
           <div className="divide-y divide-[#D8E8F7]">
             {list.map((u) => {
               const st = u.status ?? "Active";
-              const mentor = findBySid(u.mentorSid);
+              const names = mentorNames(u);
+              const progress = isStudent ? progressOf(u).overall : 0;
               return (
                 <div key={u.email} className="flex flex-col gap-4 px-6 py-5 transition hover:bg-[#F8FBFF] md:flex-row md:items-center md:justify-between">
                   <div className="flex items-center gap-4">
@@ -195,11 +219,11 @@ export default function UserManager({ role }: Props) {
                   <div className="flex flex-wrap items-center gap-4">
                     {isStudent ? (
                       <div className="min-w-28">
-                        <p className="text-xs text-[#8CA0B5]">{mentor ? fullName(mentor) : "No mentor"}</p>
+                        <p className="max-w-48 truncate text-xs text-[#8CA0B5]" title={names.join(", ")}>{names.length ? names.join(", ") : "No mentor"}</p>
                         <div className="mt-2 h-2 rounded-full bg-[#EAF4FF]">
-                          <div className="h-full rounded-full bg-[#4A90E2]" style={{ width: `${u.progress ?? 0}%` }} />
+                          <div className="h-full rounded-full bg-[#4A90E2]" style={{ width: `${progress}%` }} />
                         </div>
-                        <p className="mt-1 text-xs font-semibold text-[#23405F]">{u.progress ?? 0}%</p>
+                        <p className="mt-1 text-xs font-semibold text-[#23405F]">{progress}% <span className="font-normal text-[#8CA0B5]">progress</span></p>
                       </div>
                     ) : (
                       <div className="text-right">
@@ -250,13 +274,27 @@ export default function UserManager({ role }: Props) {
                   {field("cls", "Class")}
                   {field("sec", "Section")}
                   <div>
-                    <label className={label}>Assigned mentor</label>
-                    <select value={draft.mentorSid} onChange={(e) => set("mentorSid")(e.target.value)} className={input}>
-                      <option value="">— Not assigned —</option>
-                      {mentors.map((m) => <option key={m.sid} value={m.sid}>{fullName(m)} ({m.sid})</option>)}
+                    <label className={label}>Prant</label>
+                    <select value={draft.region} onChange={(e) => set("region")(e.target.value)} className={input}>
+                      <option value="">Select Prant</option>
+                      {PRANT_UNITS.map((v) => <option key={v} value={v}>{v}</option>)}
                     </select>
                   </div>
-                  {field("progress", "Progress (%)", "number")}
+                  {field("district", "District")}
+                  {field("city", "City")}
+                  <div className="md:col-span-2">
+                    <label className={label}>Mentors <span className="font-normal text-[#8CA0B5]">(tick one or more)</span></label>
+                    <div className="grid max-h-40 gap-1.5 overflow-y-auto rounded-xl border border-[#D8E8F7] bg-[#F8FBFF] p-3 sm:grid-cols-2">
+                      {mentors.length === 0 && <p className="text-sm text-[#8CA0B5]">No mentors yet.</p>}
+                      {mentors.map((m) => (
+                        <label key={m.sid} className="flex cursor-pointer items-center gap-2 text-sm text-[#23405F]">
+                          <input type="checkbox" checked={draft.mentorSids.includes(m.sid)} onChange={() => toggleMentor(m.sid)} />
+                          <span className="truncate">{fullName(m)} <span className="text-xs text-[#8CA0B5]">({m.sid})</span></span>
+                        </label>
+                      ))}
+                    </div>
+                    <p className="mt-1.5 text-xs text-[#8CA0B5]">Progress is worked out from the marks (out of 10) the mentors award, so it is not typed in here.</p>
+                  </div>
                 </>
               ) : (
                 <>

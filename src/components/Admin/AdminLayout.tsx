@@ -1,74 +1,52 @@
-import { Bell, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { Menu } from "lucide-react";
 import { Outlet } from "react-router-dom";
 import AdminSidebar from "./AdminSidebar";
-import { fullName, getCurrentUser, useStore } from "../../lib/store";
+import { AdminBell } from "../NotificationBell";
+import { getCurrentUser, useStore } from "../../lib/store";
+import ProfileDropdown from "../ProfileDropdown";
 
 function AdminLayout() {
   useStore();
   const user = getCurrentUser();
+  const [menu, setMenu] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#F8FBFF]">
       {/* Admin Sidebar */}
-      <AdminSidebar />
+      <AdminSidebar open={menu} onClose={() => setMenu(false)} />
+      {menu && <div className="fixed inset-0 z-[39] bg-black/40 lg:hidden" onClick={() => setMenu(false)} aria-hidden="true" />}
 
       {/* Main Area */}
-      <div className="ml-64 min-h-screen">
+      <div className="min-h-screen min-w-0 lg:ml-64">
         {/* Topbar */}
-        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-[#D8E8F7] bg-white px-8">
-          <div>
-            <p className="text-lg font-bold text-[#23405F]">
-              Administration
-            </p>
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[#D8E8F7] bg-white px-4 sm:px-6 md:h-20 md:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <button type="button" onClick={() => setMenu(true)} aria-label="Open menu"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D8E8F7] text-[#46627F] hover:bg-[#DCEEFF] lg:hidden">
+              <Menu size={20} />
+            </button>
+            <div className="min-w-0">
+              <p className="truncate text-lg font-bold text-[#23405F]">
+                Administration
+              </p>
 
-            <p className="mt-1 text-xs text-[#8CA0B5]">
-              Srijan – Science Talent Search
-            </p>
+              <p className="mt-1 hidden text-xs text-[#8CA0B5] sm:block">
+                Vidyarthi Vigyan Manthan
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-5">
+          <div className="flex shrink-0 items-center gap-3 md:gap-5">
             {/* Notification */}
-            <button
-              type="button"
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8E8F7] text-[#46627F] hover:bg-[#DCEEFF] hover:text-[#4A90E2]"
-            >
-              <Bell size={19} />
+<AdminBell />
 
-              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#4A90E2]" />
-            </button>
-
-            {/* Divider */}
-            <div className="h-8 w-px bg-[#D8E8F7]" />
-
-            {/* Admin Profile */}
-            <button
-              type="button"
-              className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-[#F8FBFF]"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DCEEFF] font-semibold text-[#4A90E2]">
-                {user ? user.first.charAt(0).toUpperCase() : "A"}
-              </div>
-
-              <div className="hidden text-left md:block">
-                <p className="text-sm font-semibold text-[#23405F]">
-                  {user ? fullName(user) : "Administrator"}
-                </p>
-
-                <p className="text-xs text-[#6B7F95]">
-                  Admin
-                </p>
-              </div>
-
-              <ChevronDown
-                size={17}
-                className="text-[#8CA0B5]"
-              />
-            </button>
+            {user && <ProfileDropdown user={user} roleLabel="Admin" profileTo="/admin/settings" />}
           </div>
         </header>
 
         {/* Page Content */}
-        <main className="p-8">
+        <main className="min-w-0 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

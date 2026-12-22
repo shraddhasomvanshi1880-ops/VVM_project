@@ -1,0 +1,33 @@
+Vidyarthi Vigyan Manthan – combined project
+===========================================
+
+Merged from two copies of the same project:
+  A = VVM_project-main               (admin / mentor / classroom work, responsive layout, multi-mentor, marks out of 10, social links)
+  B = SRIJAN_FINAL / VIDYARTHI_VIGYAN_MANTHAN_TASK4  (student section, password hashing, dark theme, VVM gallery + stories, Prant/District filters)
+The app name is "Vidyarthi Vigyan Manthan" everywhere (A's "Srijan" rename was not kept).
+
+Taken from A (newer): Admin assignments / allocation / dashboard / settings, classroom.ts (marks out of 10, subject grouping, multi-mentor),
+  studentWork.ts, Mentor resources / review / pages / portal, Lectures, Settings, and the mobile-friendly Sidebar / Topbar / Admin layout.
+Taken from B (newer): Student registration, login, profile, doubts, scholarships, assignments filter, Forgot-password (disabled), password hashing
+  (password.ts), student.ts / studentData.ts / prants.ts, Landing + About (gallery, Vibha stories), dark theme, Mentor "Student Queries" tab.
+Hand-merged (both sides changed them):
+  store.ts        B's hashing / migration / role-checked login + A's multi-mentor helpers (mentorsOf, setMentors, ...), A's demo-account restore
+                  (re-written so it never stores a plain password) and sample-role repair.
+  App.tsx         B's theme switch + A's responsive student layout.
+  UserManager.tsx B's Prant / District / City fields and filters + A's multi-mentor checkboxes and computed progress.
+  Dashboard.tsx   B's Details / Grades & Progress / Subjects + A's "My Mentors" list; the "Course completion" tile became "Average score (out of 10)".
+  Profile.tsx     B's new fields + A's two-column layout.   Login.tsx  B's role-checked login + A's demo-login error handling.
+  common.tsx / Landing.tsx / About.tsx   B's pages + A's social-media links in the footers.
+Small fixes so that `npm run build` passes: removed two unused imports (Register.tsx, MentorQueries.tsx) and fixed one type error in studentData.ts.
+
+Open point: the student leaderboard size uses B's setting STUDENT_LEADERBOARD_LIMIT (10) in src/lib/leaderboard.ts; A showed Top 5 to students. Change that one number to switch.
+
+Checked: npm install, tsc, vite build, lint (0 errors, 6 warnings) and a browser run of student / mentor / admin / register / old-data upgrade, no console errors.
+Run: npm install && npm run dev
+
+Fixes after v4
+- Dark mode leaderboard: podium cards and top-3 rows now have dark backgrounds, so names are readable (src/index.css, also covers other pastel tags).
+- Student and admin sidebars: a labelled "Logout" button at the bottom.
+- Notifications: the bell, the Notifications list and the dashboard now open that notification on its own page
+  (/student/notifications/:id and /admin/notifications/:id, src/pages/Notifications/NotificationDetail.tsx) with a button to the related item.
+- About VVM tiles (landing page): aligned 2x2 grid, no overlap, readable text in light and dark.
