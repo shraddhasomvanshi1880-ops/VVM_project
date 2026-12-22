@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADMINISTRATOR TERMS &amp; CONDITIONS | Vidyarthi Vigyan Manthan</title>
+  <link rel="stylesheet" href="terms.css">
+  <script>
+    try {
+      if (localStorage.getItem("vvm-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+</head>
+<body>
+  <nav class="terms-navigation" aria-label="Registration navigation">
+    <a id="back-to-registration" class="back-link" href="../register?role=admin">← Back to Registration</a>
+  </nav>
+  <script>
+    document.getElementById("back-to-registration").addEventListener("click", function (event) {
+      // Terms normally open in a new tab. Closing it preserves the original form.
+      // A direct visit (or browser blocking close) still has a working registration link.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || new URLSearchParams(window.location.search).get("from") !== "registration") return;
+      event.preventDefault();
+      const fallback = this.href;
+      window.close();
+      setTimeout(() => window.location.assign(fallback), 150);
+    });
+  </script>
+  <main aria-labelledby="terms-title">
+    <h1 id="terms-title">ADMINISTRATOR TERMS &amp; CONDITIONS</h1>
+    <p class="organization">Organization: VIBHA</p>
+    <p>Please read these terms before creating or using your account. The Common Terms below apply to every user. The role-specific terms apply in addition to the Common Terms.</p>
+    <h2>COMMON TERMS – APPLICABLE TO ALL USERS</h2>
+    <h3>Acceptance of Terms</h3>
+    <p>By creating an account or using this platform, you agree to these Terms &amp; Conditions and the Privacy Policy. If you do not agree, do not use the platform. You must provide accurate information and keep it up to date.</p>
+    <p>The platform may update these terms when necessary. Material changes will be communicated through the website or registered contact details. Where fresh consent is legally required, it will be requested.</p>
+    <h3>Account Security</h3>
+    <p>Your account is personal to you. Keep your login credentials confidential, do not share your account, and notify the platform promptly if you suspect unauthorized access. You are responsible for activity carried out through your account, except where applicable law provides otherwise.</p>
+    <h3>Acceptable Use and Academic Integrity</h3>
+    <p>Use the platform only for its intended educational or administrative purposes. Do not impersonate another person, create fraudulent accounts, upload unlawful or harmful content, harass other users, attempt unauthorized access, disrupt the service, or misuse platform data.</p>
+    <p>Students must submit their own work unless collaboration is expressly permitted. Plagiarism, cheating, falsifying records, manipulating scores or rankings, and submitting forged documents are prohibited.</p>
+    <h3>Content and Intellectual Property</h3>
+    <p>Platform materials, branding, software and other content may be protected by intellectual property laws. You may use them only for authorized purposes and must not copy, sell, publish or distribute them without permission.</p>
+    <p>You retain rights in original material you create, subject to any separate agreement. By submitting material, you allow the platform to store, display and review it as reasonably necessary to operate the educational programme. Public or promotional use of identifiable work requires appropriate permission.</p>
+    <h3>Privacy and Platform Records</h3>
+    <p>The platform may process account details, educational information, submissions, assessment results, activity records and communications to provide and administer its services, maintain security, monitor learning progress and meet legal obligations. Information will be handled as described in the Privacy Policy.</p>
+    <p>Access to student information is role-based. Mentors should access information only for students assigned to them; administrators may access information required for their authorized duties. Activity and administrative actions may be logged for security and accountability.</p>
+    <h3>Service Availability and Changes</h3>
+    <p>The platform may be temporarily unavailable due to maintenance, technical issues, connectivity problems or third-party service interruptions. The platform may update courses, features and programme processes and will communicate material changes where appropriate. The platform does not guarantee uninterrupted access or any particular academic outcome.</p>
+    <h3>Suspension, Complaints and Governing Law</h3>
+    <p>Access may be restricted or an account suspended or terminated for breach of these terms, fraud, misuse, security risks or legal requirements. Where appropriate, the user will be informed and given a reasonable opportunity to respond. Users may raise concerns through the platform&#x27;s designated support or grievance channel.</p>
+    <p>These terms are governed by the laws of India. Any dispute will be handled by the competent authorities and courts in accordance with applicable law. Nothing in these terms limits rights or remedies that cannot legally be excluded.</p>
+    <h2>ADMINISTRATOR-SPECIFIC TERMS</h2>
+    <h3>Administrative Authority and Responsibilities</h3>
+    <p>Use administrator access only for authorized platform operations. You may manage student and mentor accounts, verify registrations, maintain programme information, monitor progress and handle complaints within the permissions granted to you.</p>
+    <p>Create, approve, suspend or deactivate accounts only in accordance with organizational procedures. Keep account, academic and allocation records accurate. Do not create fraudulent accounts or alter records to conceal misconduct.</p>
+    <h3>Mentor Allocation and Academic Records</h3>
+    <p>You are responsible for assigning and, where necessary, reassigning students to mentors. Mentors do not independently choose or remove assigned students. Make allocations based on legitimate programme needs, such as region, subject, availability and reasonable workload, and record material changes.</p>
+    <p>Monitor student and mentor performance for legitimate educational and administrative purposes. Do not manipulate scores, attendance, submissions, reports or rankings. Significant corrections or changes to academic records must be authorized and traceable.</p>
+    <h3>Scholarship Administration</h3>
+    <p>Administer Prantha-level and nationwide scholarships in accordance with the published Scholarship Policy. Ensure that eligibility criteria, evaluation methods, tie-breakers, award values and payment arrangements are communicated clearly before the relevant selection process.</p>
+    <p>Verify eligibility and supporting documents, manage shortlisting and approvals within your authority, and keep a record of decisions. Do not manipulate rankings, favor candidates improperly, accept benefits in exchange for selection or announce awards that have not been approved.</p>
+    <p>Collect or access bank details only when required for scholarship verification or payment. Restrict access to authorized personnel, use approved secure processes and never request or record OTPs, PINs, CVVs, UPI PINs or banking passwords.</p>
+    <h3>Confidentiality, Security and Accountability</h3>
+    <p>Access personal, academic, mentor and financial information only to the extent required for your authorized duties. Do not disclose, sell, export, copy or use such information for personal or unrelated purposes. Do not share credentials or grant permissions beyond what is necessary.</p>
+    <p>Protect administrative access, preserve audit records and report suspected data breaches or security incidents promptly. Your actions may be logged and reviewed. Administrative access may be restricted or revoked for misuse, negligence, breach of confidentiality or organizational requirements.</p>
+    <h3>Agreement</h3>
+    <p>By accepting these terms and using your administrator account, you confirm that you are authorized to act in this role and agree to these Administrator Terms &amp; Conditions and the Privacy Policy.</p>
+  </main>
+</body>
+</html>

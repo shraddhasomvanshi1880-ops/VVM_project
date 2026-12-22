@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STUDENT TERMS &amp; CONDITIONS | Vidyarthi Vigyan Manthan</title>
+  <link rel="stylesheet" href="terms.css">
+  <script>
+    try {
+      if (localStorage.getItem("vvm-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+</head>
+<body>
+  <nav class="terms-navigation" aria-label="Registration navigation">
+    <a id="back-to-registration" class="back-link" href="../register?role=student">← Back to Registration</a>
+  </nav>
+  <script>
+    document.getElementById("back-to-registration").addEventListener("click", function (event) {
+      // Terms normally open in a new tab. Closing it preserves the original form.
+      // A direct visit (or browser blocking close) still has a working registration link.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || new URLSearchParams(window.location.search).get("from") !== "registration") return;
+      event.preventDefault();
+      const fallback = this.href;
+      window.close();
+      setTimeout(() => window.location.assign(fallback), 150);
+    });
+  </script>
+  <main aria-labelledby="terms-title">
+    <h1 id="terms-title">STUDENT TERMS &amp; CONDITIONS</h1>
+    <p class="organization"> Organization: VIBHA</p>
+    <p>Please read these terms before creating or using your account. The Common Terms below apply to every user. The role-specific terms apply in addition to the Common Terms.</p>
+    <h2>COMMON TERMS – APPLICABLE TO ALL USERS</h2>
+    <h3>Acceptance of Terms</h3>
+    <p>By creating an account or using this platform, you agree to these Terms &amp; Conditions and the Privacy Policy. If you do not agree, do not use the platform. You must provide accurate information and keep it up to date.</p>
+    <p>The platform may update these terms when necessary. Material changes will be communicated through the website or registered contact details. Where fresh consent is legally required, it will be requested.</p>
+    <h3>Account Security</h3>
+    <p>Your account is personal to you. Keep your login credentials confidential, do not share your account, and notify the platform promptly if you suspect unauthorized access. You are responsible for activity carried out through your account, except where applicable law provides otherwise.</p>
+    <h3>Acceptable Use and Academic Integrity</h3>
+    <p>Use the platform only for its intended educational or administrative purposes. Do not impersonate another person, create fraudulent accounts, upload unlawful or harmful content, harass other users, attempt unauthorized access, disrupt the service, or misuse platform data.</p>
+    <p>Students must submit their own work unless collaboration is expressly permitted. Plagiarism, cheating, falsifying records, manipulating scores or rankings, and submitting forged documents are prohibited.</p>
+    <h3>Content and Intellectual Property</h3>
+    <p>Platform materials, branding, software and other content may be protected by intellectual property laws. You may use them only for authorized purposes and must not copy, sell, publish or distribute them without permission.</p>
+    <p>You retain rights in original material you create, subject to any separate agreement. By submitting material, you allow the platform to store, display and review it as reasonably necessary to operate the educational programme. Public or promotional use of identifiable work requires appropriate permission.</p>
+    <h3>Privacy and Platform Records</h3>
+    <p>The platform may process account details, educational information, submissions, assessment results, activity records and communications to provide and administer its services, maintain security, monitor learning progress and meet legal obligations. Information will be handled as described in the Privacy Policy.</p>
+    <p>Access to student information is role-based. Mentors should access information only for students assigned to them; administrators may access information required for their authorized duties. Activity and administrative actions may be logged for security and accountability.</p>
+    <p>Scholarship bank details, where required, will be collected at the scholarship verification stage and made available only to authorized personnel for verification and payment. Never provide an OTP, PIN, CVV, UPI PIN or banking password.</p>
+    <h3>Service Availability and Changes</h3>
+    <p>The platform may be temporarily unavailable due to maintenance, technical issues, connectivity problems or third-party service interruptions. The platform may update courses, features and programme processes and will communicate material changes where appropriate. The platform does not guarantee uninterrupted access or any particular academic outcome.</p>
+    <h3>Suspension, Complaints and Governing Law</h3>
+    <p>Access may be restricted or an account suspended or terminated for breach of these terms, fraud, misuse, security risks or legal requirements. Where appropriate, the user will be informed and given a reasonable opportunity to respond. Users may raise concerns through the platform&#x27;s designated support or grievance channel.</p>
+    <p>These terms are governed by the laws of India. Any dispute will be handled by the competent authorities and courts in accordance with applicable law. Nothing in these terms limits rights or remedies that cannot legally be excluded.</p>
+    <h2>STUDENT-SPECIFIC TERMS</h2>
+    <h3>Student Responsibilities</h3>
+    <p>Use the platform for learning, complete lessons and assignments honestly, follow instructions and deadlines, and review feedback and notifications. Ask your assigned mentor or the platform support team for help when needed.</p>
+    <p>Your learning progress, assignment submissions, assessment results and relevant participation records may be reviewed by your assigned mentor and authorized administrators for academic guidance and programme administration.</p>
+    <h3>Mentor Assignment and Communication</h3>
+    <p>An administrator assigns mentors to students. You cannot select or appoint a mentor yourself unless the platform expressly offers that option. You must communicate respectfully with your assigned mentor and cooperate with reasonable academic guidance.</p>
+    <p>If you have a concern about your mentor, you may report it through the official grievance channel or request a reassignment with reasons. Any reassignment is subject to administrative review and approval.</p>
+    <h3>Scholarships and Bank Details</h3>
+    <p>The platform may recognize eligible students at Prantha (regional) and nationwide levels. Selection may consider published criteria such as assessment results, assignment quality, participation, consistency and other programme requirements. The applicable Scholarship Policy will explain the award categories, criteria, number or value of awards, tie-breakers and payment process.</p>
+    <p>Meeting an eligibility threshold or achieving a high score does not automatically guarantee a scholarship. Awards are subject to verification, available funds and final approval under the published policy. A student may qualify for more than one category only if the Scholarship Policy permits it.</p>
+    <p>If shortlisted or selected, you may be asked to provide accurate bank details and supporting documents through the platform&#x27;s approved secure process. Incorrect details may delay payment. The platform will not ask for your OTP, PIN, CVV, UPI PIN or banking password to release a scholarship.</p>
+    <h3>Student Conduct and Reviews</h3>
+    <p>Treat students, mentors and administrators respectfully. Do not bully, harass, discriminate, threaten or share another person&#x27;s private information. You may report incorrect academic records or raise a scholarship or conduct concern through the designated grievance process. Reviews are subject to the applicable academic and scholarship policies.</p>
+    <h3>Agreement</h3>
+    <p>By selecting the acceptance checkbox and creating your account, you confirm that you have read and agree to these Student Terms &amp; Conditions and the Privacy Policy. If you are below 18, the platform will obtain parent or guardian consent where required by law.</p>
+  </main>
+</body>
+</html>
